@@ -1,272 +1,228 @@
 <!DOCTYPE html>
 <html lang="pt-BR">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Quiz – Revolução e Quilombos</title>
-    <style>
-        body {
-            font-family: Arial, sans-serif;
-            background-color: #16110e;
-            color: #f5efe6;
-            display: flex;
-            justify-content: center;
-            align-items: center;
-            min-height: 100vh;
-            margin: 0;
-            padding: 20px;
-        }
-        .quiz-container {
-            background-color: #231b16;
-            border: 1px solid #3d2e24;
-            border-radius: 12px;
-            max-width: 600px;
-            width: 100%;
-            padding: 30px;
-            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5);
-        }
-        h1 {
-            color: #d99b26;
-            font-size: 1.5rem;
-            text-align: center;
-            margin-bottom: 20px;
-        }
-        .question-text {
-            font-size: 1.1rem;
-            margin-bottom: 20px;
-            line-height: 1.4;
-        }
-        .option-btn {
-            background-color: #2c221c;
-            border: 1px solid #3d2e24;
-            border-radius: 8px;
-            padding: 12px 15px;
-            color: #f5efe6;
-            width: 100%;
-            text-align: left;
-            cursor: pointer;
-            margin-bottom: 10px;
-            font-size: 1rem;
-        }
-        .option-btn:hover {
-            background-color: #352922;
-            border-color: #d99b26;
-        }
-        .option-btn.correct {
-            background-color: rgba(56, 118, 75, 0.4);
-            border-color: #4caf50;
-        }
-        .option-btn.wrong {
-            background-color: rgba(184, 74, 39, 0.4);
-            border-color: #e0533c;
-        }
-        .feedback {
-            margin-top: 15px;
-            padding: 10px;
-            border-radius: 6px;
-            display: none;
-        }
-        .btn-next {
-            background-color: #b84a27;
-            color: white;
-            border: none;
-            padding: 10px 20px;
-            border-radius: 6px;
-            cursor: pointer;
-            font-weight: bold;
-            margin-top: 15px;
-            display: none;
-            float: right;
-        }
-        .btn-next:hover {
-            background-color: #96381a;
-        }
-    </style>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Quiz - Revolucao e Quilombos</title>
+<style>
+  body {
+    font-family: Arial, sans-serif;
+    background-color: #16110e;
+    color: #f5efe6;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 100vh;
+    margin: 0;
+    padding: 15px;
+    box-sizing: border-box;
+  }
+  .caixa {
+    background-color: #231b16;
+    border: 2px solid #d99b26;
+    border-radius: 12px;
+    max-width: 600px;
+    width: 100%;
+    padding: 25px;
+    box-sizing: border-box;
+  }
+  h1 {
+    color: #d99b26;
+    font-size: 20px;
+    text-align: center;
+    margin-top: 0;
+  }
+  .sub {
+    text-align: center;
+    color: #b8a99a;
+    font-size: 14px;
+    margin-bottom: 20px;
+  }
+  .status {
+    color: #d99b26;
+    font-weight: bold;
+    font-size: 14px;
+    margin-bottom: 15px;
+  }
+  .pergunta {
+    font-size: 18px;
+    font-weight: bold;
+    margin-bottom: 15px;
+    line-height: 1.4;
+  }
+  .opcao {
+    display: block;
+    width: 100%;
+    background-color: #2c221c;
+    color: #f5efe6;
+    border: 1px solid #523e31;
+    border-radius: 8px;
+    padding: 14px;
+    margin-bottom: 10px;
+    text-align: left;
+    font-size: 15px;
+    cursor: pointer;
+  }
+  .certa {
+    background-color: #2e6b3e !important;
+    border-color: #4caf50 !important;
+  }
+  .errada {
+    background-color: #8f2d1e !important;
+    border-color: #ff5252 !important;
+  }
+  .aviso {
+    margin-top: 15px;
+    padding: 12px;
+    border-radius: 8px;
+    background-color: #16110e;
+    font-size: 14px;
+    line-height: 1.4;
+    display: none;
+  }
+  .btn-prox {
+    background-color: #d99b26;
+    color: #16110e;
+    border: none;
+    padding: 12px 20px;
+    border-radius: 8px;
+    font-weight: bold;
+    font-size: 15px;
+    margin-top: 15px;
+    width: 100%;
+    cursor: pointer;
+    display: none;
+  }
+</style>
 </head>
 <body>
 
-<div class="quiz-container">
-    <h1>QUIZ – REVOLUÇÃO E QUILOMBOS</h1>
-    <div id="quiz-box">
-        <p id="question-number" style="color: #b84a27; font-weight: bold; font-size: 0.85rem; margin-bottom: 5px;"></p>
-        <p class="question-text" id="question-text"></p>
-        <div id="options-container"></div>
-        <div class="feedback" id="feedback"></div>
-        <button class="btn-next" id="next-btn" onclick="nextQuestion()">Próxima</button>
-    </div>
+<div class="caixa">
+  <h1>QUIZ – REVOLUÇÃO E QUILOMBOS</h1>
+  <div class="sub">Consciência Negra – História, resistência e transformação social</div>
+  
+  <div id="area-quiz">
+    <div class="status" id="status">0/4 respondidas</div>
+    <div class="pergunta" id="texto-pergunta"></div>
+    <div id="lista-opcoes"></div>
+    <div class="aviso" id="aviso"></div>
+    <button class="btn-prox" id="btn-prox" onclick="proxima()">Próxima Pergunta</button>
+  </div>
 </div>
 
 <script>
-    const questions = [
-        {
-            q: "1. Por que os quilombos representavam uma ameaça à sociedade escravocrata?",
-            options: [
-                "A) Porque defendiam a manutenção da escravidão.",
-                "B) Porque demonstravam que era possível viver em liberdade e prejudicavam os interesses dos proprietários.",
-                "C) Porque eram comunidades controladas pelos senhores de engenho."
-            ],
-            correct: 1,
-            explanation: "Correto! Os quilombos provavam que a resistência e a liberdade eram possíveis, desafiando o sistema escravista."
-        },
-        {
-            q: "2. Os quilombos eram apenas locais de refúgio?",
-            options: [
-                "A) Sim, serviam somente para esconder pessoas escravizadas fugitivas.",
-                "B) Não, também eram espaços de organização social, econômica, cultural e política.",
-                "C) Sim, não possuíam organização própria."
-            ],
-            correct: 1,
-            explanation: "Correto! Eles desenvolveram agricultura, comércio, cultura própria e sistemas de governança."
-        },
-        {
-            q: "3. Qual é a importância das comunidades quilombolas atualmente?",
-            options: [
-                "A) Preservar a história, a cultura e a ancestralidade africana, além de lutar por direitos.",
-                "B) Representar apenas acontecimentos do passado.",
-                "C) Impedir a diversidade cultural brasileira."
-            ],
-            correct: 0,
-            explanation: "Correto! São guardiãs vivas da memória, dos saberes tradicionais e da luta por justiça social."
-        },
-        {
-            q: "4. Quais desafios as comunidades quilombolas ainda enfrentam?",
-            options: [
-                "A) Falta de interesse pela preservação cultural.",
-                "B) Excesso de reconhecimento e de acesso aos serviços públicos.",
-                "C) Conflitos por terra, racismo, discriminação e acesso insuficiente a serviços públicos."
-            ],
-            correct: 2,
-            explanation: "Correto! Muitas comunidades ainda lutam pela titulação de suas terras e contra a desigualdade."
-        }
-    ];
+var perguntas = [
+  {
+    p: "1. Por que os quilombos representavam uma ameaça à sociedade escravocrata?",
+    opcoes: [
+      "A) Porque defendiam a manutenção da escravidão.",
+      "B) Porque demonstravam que era possível viver em liberdade e prejudicavam os interesses dos proprietários.",
+      "C) Porque eram comunidades controladas pelos senhores de engenho."
+    ],
+    correta: 1,
+    explicacao: "Os quilombos provavam que a liberdade era possível e incentivavam fugas, desafiando o sistema escravista."
+  },
+  {
+    p: "2. Os quilombos eram apenas locais de refúgio?",
+    opcoes: [
+      "A) Sim, serviam somente para esconder pessoas escravizadas fugitivas.",
+      "B) Não, também eram espaços de organização social, econômica, cultural e política.",
+      "C) Sim, não possuíam organização própria."
+    ],
+    correta: 1,
+    explicacao: "Além de acolher fugitivos, os quilombos tinham agricultura, comércio, cultura e organização política própria."
+  },
+  {
+    p: "3. Qual é a importância das comunidades quilombolas atualmente?",
+    opcoes: [
+      "A) Preservar a história, a cultura e a ancestralidade africana, além de lutar por direitos.",
+      "B) Representar apenas acontecimentos do passado.",
+      "C) Impedir a diversidade cultural brasileira."
+    ],
+    correta: 0,
+    explicacao: "As comunidades quilombolas mantêm viva a memória, a cultura ancestral e lutam por direitos e territórios."
+  },
+  {
+    p: "4. Quais desafios as comunidades quilombolas ainda enfrentam?",
+    opcoes: [
+      "A) Falta de interesse pela preservação cultural.",
+      "B) Excesso de reconhecimento e de acesso aos serviços públicos.",
+      "C) Conflitos por terra, racismo, discriminação e acesso insuficiente a serviços públicos."
+    ],
+    correta: 2,
+    explicacao: "Mesmo com direitos garantidos por lei, ainda enfrentam disputas por terras, racismo e falta de serviços básicos."
+  }
+];
 
-    let currentIdx = 0;
-    let score = 0;
+var atual = 0;
+var acertos = 0;
+var respondidas = 0;
 
-    const qNum = document.getElementById("question-number");
-    const qText = document.getElementById("question-text");
-    const optContainer = document.getElementById("options-container");
-    const feedback = document.getElementById("feedback");
-    const nextBtn = document.getElementById("next-btn");
+function mostrarPergunta() {
+  document.getElementById("aviso").style.display = "none";
+  document.getElementById("btn-prox").style.display = "none";
+  
+  var item = perguntas[atual];
+  document.getElementById("texto-pergunta").innerText = item.p;
+  
+  var container = document.getElementById("lista-opcoes");
+  container.innerHTML = "";
+  
+  for (var i = 0; i < item.opcoes.length; i++) {
+    var btn = document.createElement("button");
+    btn.className = "opcao";
+    btn.innerText = item.opcoes[i];
+    btn.setAttribute("onclick", "responder(" + i + ", this)");
+    container.appendChild(btn);
+  }
+}
 
-    function loadQuestion() {
-        feedback.style.display = "none";
-        nextBtn.style.display = "none";
-        optContainer.innerHTML = "";
+function responder(indice, botaoClicado) {
+  var item = perguntas[atual];
+  var botoes = document.getElementsByClassName("opcao");
+  
+  for (var i = 0; i < botoes.length; i++) {
+    botoes[i].disabled = true;
+  }
+  
+  respondidas++;
+  document.getElementById("status").innerText = respondidas + "/4 respondidas";
+  
+  var aviso = document.getElementById("aviso");
+  if (indice === item.correta) {
+    acertos++;
+    botaoClicado.classList.add("certa");
+    aviso.innerHTML = "<strong>Correto!</strong> " + item.explicacao;
+  } else {
+    botaoClicado.classList.add("errada");
+    botoes[item.correta].classList.add("certa");
+    aviso.innerHTML = "<strong>Incorreto.</strong> " + item.explicacao;
+  }
+  
+  aviso.style.display = "block";
+  var btnProx = document.getElementById("btn-prox");
+  btnProx.innerText = (atual < 3) ? "Próxima Pergunta" : "Ver Resultado Final";
+  btnProx.style.display = "block";
+}
 
-        const current = questions[currentIdx];
-        qNum.innerText = `QUESTÃO ${currentIdx + 1} DE 4`;
-        qText.innerText = current.q;
+function proxima() {
+  atual++;
+  if (atual < perguntas.length) {
+    mostrarPergunta();
+  } else {
+    document.getElementById("area-quiz").innerHTML = 
+      "<h2 style='text-align:center; color:#d99b26;'>Quiz Finalizado!</h2>" +
+      "<p style='text-align:center; font-size:18px;'>Você acertou <strong>" + acertos + " de 4</strong> perguntas.</p>" +
+      "<button class='btn-prox' style='display:block;' onclick='location.reload()'>Refazer Quiz</button>";
+  }
+}
 
-        current.options.forEach((opt, idx) => {
-            const btn = document.createElement("button");
-            btn.className = "option-btn";
-            btn.innerText = opt;
-            btn.onclick = () => selectOption(idx, btn);
-            optContainer.appendChild(btn);
-        });
-    }
-
-    function selectOption(selectedIdx, btnElement) {
-        const current = questions[currentIdx];
-        const allBtns = optContainer.getElementsByClassName("option-btn");
-
-        for (let b of allBtns) {
-            b.disabled = true;
-        }
-
-        if (selectedIdx === current.correct) {
-            btnElement.classList.add("correct");
-            feedback.style.backgroundColor = "rgba(56, 118, 75, 0.2)";
-            feedback.style.color = "#c8e6c9";
-            score++;
-        } else {
-            btnElement.classList.add("wrong");
-            allBtns[current.correct].classList.add("correct");
-            feedback.style.backgroundColor = "rgba(184, 74, 39, 0.2)";
-            feedback.style.color = "#ffccbc";
-        }
-
-        feedback.innerText = current.explanation;
-        feedback.style.display = "block";
-        nextBtn.style.display = "block";
-    }
-
-    function nextQuestion() {
-        currentIdx++;
-        if (currentIdx < questions.length) {
-            loadQuestion();
-        } else {
-            document.getElementById("quiz-box").innerHTML = `
-                <h1 style="text-align:center;">Quiz Finalizado!</h1>
-                <p style="text-align:center; font-size: 1.2rem;">Você acertou ${score} de ${questions.length} questões.</p>
-            `;
-        }
-    }
-
-    loadQuestion();
+mostrarPergunta();
 </script>
 
 </body>
 </html>
- QUILOMBOS</h1>
-        <p class="subtitle">História, resistência e transformação social</p>
-    </header>
-
-    <!-- Tela do Quiz -->
-    <div id="quiz-screen">
-        <div class="status-bar">
-            <span>Responda às quatro perguntas</span>
-            <span id="answered-counter">0/4 respondidas</span>
-        </div>
-        <div class="progress-track">
-            <div class="progress-fill" id="progress-fill"></div>
-        </div>
-
-        <div class="question-box" id="question-box">
-            <div class="question-number" id="question-number">– QUESTÃO 1</div>
-            <h2 class="question-text" id="question-text"></h2>
-            <div class="options-list" id="options-list"></div>
-            <div class="feedback-box" id="feedback-box"></div>
-        </div>
-
-        <div class="actions">
-            <button class="btn-primary" id="next-btn" onclick="nextQuestion()">Próxima Questão &rarr;</button>
-        </div>
-    </div>
-
-    <!-- Tela Final de Resultado -->
-    <div class="result-screen" id="result-screen">
-        <div class="score-circle">
-            <span class="score-number" id="final-score">0/4</span>
-            <span class="score-label">Acertos</span>
-        </div>
-        <h2 class="result-title" id="result-title"></h2>
-        <p class="result-message" id="result-message"></p>
-        <button class="btn-primary btn-restart" onclick="restartQuiz()">Refazer o Quiz</button>
-    </div>
-</div>
-
-<script>
-    const quizData = [
-        {
-            question: "Por que os quilombos representavam uma ameaça à sociedade escravocrata?",
-            options: [
-                { letter: "A", text: "Porque defendiam a manutenção da escravidão." },
-                { letter: "B", text: "Porque demonstravam que era possível viver em liberdade e prejudicavam os interesses dos proprietários." },
-                { letter: "C", text: "Porque eram comunidades controladas pelos senhores de engenho." }
-            ],
-            correctIndex: 1,
-            explanation: "Os quilombos provavam que a resistência e a liberdade eram possíveis, incentivando outras fugas e desafiando diretamente o sistema econômico e social escravista."
-        },
-        {
-            question: "Os quilombos eram apenas locais de refúgio?",
-            options: [
-                { letter: "A", text: "Sim, serviam somente para esconder pessoas escravizadas fugitivas." },
-                { letter: "B", text: "Não, também eram espaços de organização social, econômica, cultural e política." },
-                { letter: "C", text: "Sim, não possuíam organização própria." }
-            ],
-            correctIndex: 1,
+ctIndex: 1,
             explanation: "Além de acolher quem fugia da escravidão, os quilombos desenvolveram agricultura, comércio, cultura própria e sistemas complexos de governança e defesa."
         },
         {
