@@ -2,506 +2,729 @@
 <html lang="pt-BR">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Quiz - Revolucao e Quilombos</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<title>Quiz Histórico – Revolução e Quilombos</title>
 <style>
+  :root {
+    --bg-base: #0c0806;
+    --card-surface: #1a120e;
+    --card-hover: #241a14;
+    --border-color: #3d291e;
+    --gold: #f0b943;
+    --gold-glow: rgba(240, 185, 67, 0.25);
+    --terracotta: #d9532b;
+    --terracotta-glow: rgba(217, 83, 43, 0.25);
+    --green: #2e8b57;
+    --green-glow: rgba(46, 139, 87, 0.25);
+    --text-main: #fcf8f2;
+    --text-muted: #b5a293;
+  }
+
+  * {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+    -webkit-tap-highlight-color: transparent;
+  }
+
   body {
-    font-family: Arial, sans-serif;
-    background-color: #16110e;
-    color: #f5efe6;
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    background-color: var(--bg-base);
+    background-image: 
+      radial-gradient(circle at 12% 15%, rgba(217, 83, 43, 0.18) 0%, transparent 50%),
+      radial-gradient(circle at 88% 85%, rgba(46, 139, 87, 0.15) 0%, transparent 50%),
+      linear-gradient(135deg, rgba(240, 185, 67, 0.03) 0%, transparent 100%);
+    color: var(--text-main);
+    min-height: 100vh;
     display: flex;
     justify-content: center;
     align-items: center;
-    min-height: 100vh;
-    margin: 0;
-    padding: 15px;
-    box-sizing: border-box;
+    padding: 14px;
   }
-  .caixa {
-    background-color: #231b16;
-    border: 2px solid #d99b26;
-    border-radius: 12px;
-    max-width: 600px;
+
+  .quiz-wrapper {
+    background-color: var(--card-surface);
+    border: 1px solid var(--border-color);
+    border-radius: 24px;
+    max-width: 580px;
     width: 100%;
-    padding: 25px;
-    box-sizing: border-box;
+    box-shadow: 0 30px 60px rgba(0, 0, 0, 0.8), inset 0 1px 0 rgba(255, 255, 255, 0.08);
+    overflow: hidden;
+    position: relative;
+    animation: fadeInContainer 0.5s cubic-bezier(0.16, 1, 0.3, 1);
   }
+
+  @keyframes fadeInContainer {
+    from { opacity: 0; transform: translateY(15px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  /* Faixa ornamental superior */
+  .ornament-bar {
+    height: 8px;
+    width: 100%;
+    background: repeating-linear-gradient(
+      90deg,
+      var(--terracotta) 0px,
+      var(--terracotta) 20px,
+      var(--gold) 20px,
+      var(--gold) 40px,
+      var(--green) 40px,
+      var(--green) 60px,
+      var(--bg-base) 60px,
+      var(--bg-base) 70px
+    );
+  }
+
+  .content-area {
+    padding: 28px 22px;
+  }
+
+  /* Cabeçalho */
+  .quiz-header {
+    text-align: center;
+    padding-bottom: 20px;
+    border-bottom: 1px solid var(--border-color);
+    margin-bottom: 22px;
+  }
+
+  .badge-theme {
+    display: inline-block;
+    background: rgba(240, 185, 67, 0.12);
+    border: 1px solid rgba(240, 185, 67, 0.35);
+    color: var(--gold);
+    padding: 5px 16px;
+    border-radius: 50px;
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+    margin-bottom: 12px;
+    box-shadow: 0 0 15px var(--gold-glow);
+  }
+
   h1 {
-    color: #d99b26;
-    font-size: 20px;
-    text-align: center;
-    margin-top: 0;
+    font-family: Georgia, serif;
+    font-size: 22px;
+    color: #ffffff;
+    margin-bottom: 6px;
+    letter-spacing: 0.3px;
   }
-  .sub {
-    text-align: center;
-    color: #b8a99a;
+
+  .subtitle {
+    color: var(--text-muted);
+    font-size: 13.5px;
+  }
+
+  /* Tela de Introdução */
+  .intro-screen {
+    animation: fadeIn 0.4s ease;
+  }
+
+  .intro-card {
+    background-color: var(--card-hover);
+    border: 1px solid var(--border-color);
+    border-left: 4px solid var(--gold);
+    border-radius: 14px;
+    padding: 18px;
+    margin-bottom: 22px;
     font-size: 14px;
+    line-height: 1.6;
+    color: var(--text-main);
+  }
+
+  .btn-primary {
+    background: linear-gradient(135deg, var(--gold) 0%, #c48e22 100%);
+    color: #0c0806;
+    border: none;
+    border-radius: 14px;
+    padding: 16px;
+    font-size: 15px;
+    font-weight: 800;
+    cursor: pointer;
+    width: 100%;
+    text-transform: uppercase;
+    letter-spacing: 0.8px;
+    box-shadow: 0 8px 25px var(--gold-glow);
+    transition: transform 0.2s, box-shadow 0.2s;
+  }
+
+  .btn-primary:active {
+    transform: scale(0.98);
+    box-shadow: 0 4px 12px var(--gold-glow);
+  }
+
+  /* Tela de Perguntas */
+  .question-screen {
+    display: none;
+    animation: fadeIn 0.4s ease;
+  }
+
+  @keyframes fadeIn {
+    from { opacity: 0; transform: translateY(8px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  .progress-box {
+    background-color: #120c09;
+    border: 1px solid var(--border-color);
+    border-radius: 12px;
+    padding: 12px 16px;
     margin-bottom: 20px;
   }
-  .status {
-    color: #d99b26;
-    font-weight: bold;
-    font-size: 14px;
-    margin-bottom: 15px;
+
+  .progress-info {
+    display: flex;
+    justify-content: space-between;
+    font-size: 12.5px;
+    font-weight: 600;
+    color: var(--text-muted);
+    margin-bottom: 8px;
   }
-  .pergunta {
+
+  .progress-count {
+    color: var(--gold);
+  }
+
+  .progress-track {
+    width: 100%;
+    height: 8px;
+    background-color: #241812;
+    border-radius: 10px;
+    display: flex;
+    gap: 4px;
+    overflow: hidden;
+  }
+
+  .progress-segment {
+    flex: 1;
+    height: 100%;
+    background-color: #38251b;
+    border-radius: 4px;
+    transition: background-color 0.3s ease;
+  }
+
+  .progress-segment.active { background-color: var(--gold); box-shadow: 0 0 8px var(--gold-glow); }
+  .progress-segment.correct { background-color: var(--green); }
+  .progress-segment.wrong { background-color: var(--terracotta); }
+
+  .question-title {
     font-size: 18px;
-    font-weight: bold;
-    margin-bottom: 15px;
-    line-height: 1.4;
+    font-weight: 700;
+    line-height: 1.45;
+    color: #fff;
+    margin-bottom: 18px;
   }
-  .opcao {
-    display: block;
-    width: 100%;
-    background-color: #2c221c;
-    color: #f5efe6;
-    border: 1px solid #523e31;
-    border-radius: 8px;
-    padding: 14px;
-    margin-bottom: 10px;
+
+  .options-stack {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+  }
+
+  .option-btn {
+    background-color: var(--card-hover);
+    border: 2px solid var(--border-color);
+    border-radius: 14px;
+    padding: 15px 16px;
+    color: var(--text-main);
+    font-size: 14.5px;
     text-align: left;
-    font-size: 15px;
     cursor: pointer;
-  }
-  .certa {
-    background-color: #2e6b3e !important;
-    border-color: #4caf50 !important;
-  }
-  .errada {
-    background-color: #8f2d1e !important;
-    border-color: #ff5252 !important;
-  }
-  .aviso {
-    margin-top: 15px;
-    padding: 12px;
-    border-radius: 8px;
-    background-color: #16110e;
-    font-size: 14px;
-    line-height: 1.4;
-    display: none;
-  }
-  .btn-prox {
-    background-color: #d99b26;
-    color: #16110e;
-    border: none;
-    padding: 12px 20px;
-    border-radius: 8px;
-    font-weight: bold;
-    font-size: 15px;
-    margin-top: 15px;
+    display: flex;
+    align-items: flex-start;
+    gap: 14px;
+    line-height: 1.45;
     width: 100%;
-    cursor: pointer;
+    transition: border-color 0.2s, background-color 0.2s, transform 0.15s;
+  }
+
+  .option-btn:hover:not(:disabled) {
+    border-color: var(--gold);
+    background-color: #2b1f18;
+  }
+
+  .option-btn:active:not(:disabled) {
+    transform: scale(0.98);
+  }
+
+  .option-letter {
+    background-color: #120c09;
+    color: var(--gold);
+    border: 1px solid var(--border-color);
+    min-width: 32px;
+    height: 32px;
+    border-radius: 8px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-weight: 800;
+    font-size: 13.5px;
+    flex-shrink: 0;
+  }
+
+  .option-btn.correct-state {
+    background-color: rgba(46, 139, 87, 0.22);
+    border-color: var(--green);
+    box-shadow: 0 0 15px var(--green-glow);
+  }
+  .option-btn.correct-state .option-letter {
+    background-color: var(--green);
+    color: #fff;
+    border-color: var(--green);
+  }
+
+  .option-btn.wrong-state {
+    background-color: rgba(217, 83, 43, 0.22);
+    border-color: var(--terracotta);
+    box-shadow: 0 0 15px var(--terracotta-glow);
+  }
+  .option-btn.wrong-state .option-letter {
+    background-color: var(--terracotta);
+    color: #fff;
+    border-color: var(--terracotta);
+  }
+
+  /* Caixa de Feedback e Análise Detalhada */
+  .feedback-box {
+    margin-top: 18px;
+    background-color: #120c09;
+    border: 1px solid var(--border-color);
+    border-radius: 14px;
+    padding: 16px;
     display: none;
+    animation: fadeIn 0.3s ease;
+  }
+
+  .feedback-box.correct { border-left: 5px solid var(--green); }
+  .feedback-box.wrong { border-left: 5px solid var(--terracotta); }
+
+  .feedback-title {
+    font-weight: 800;
+    font-size: 15px;
+    margin-bottom: 8px;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+  .feedback-box.correct .feedback-title { color: #52be80; }
+  .feedback-box.wrong .feedback-title { color: #ec7063; }
+
+  .feedback-text {
+    font-size: 13.5px;
+    line-height: 1.6;
+    color: var(--text-main);
+    margin-bottom: 12px;
+  }
+
+  .analysis-section {
+    background-color: rgba(255, 255, 255, 0.03);
+    border-radius: 10px;
+    padding: 10px 12px;
+    font-size: 13px;
+    color: var(--text-muted);
+    line-height: 1.5;
+  }
+  .analysis-section strong {
+    color: var(--gold);
+    display: block;
+    margin-bottom: 4px;
+  }
+
+  .btn-next {
+    background: linear-gradient(135deg, var(--terracotta) 0%, #b53e1a 100%);
+    color: #fff;
+    box-shadow: 0 8px 25px var(--terracotta-glow);
+    margin-top: 18px;
+    display: none;
+  }
+
+  /* Tela de Resultado Final */
+  .result-screen {
+    display: none;
+    animation: fadeIn 0.5s ease;
+  }
+
+  .result-card {
+    background: radial-gradient(circle at center, rgba(240, 185, 67, 0.12) 0%, #120c09 75%);
+    border: 1px solid var(--border-color);
+    border-radius: 18px;
+    padding: 24px 18px;
+    text-align: center;
+    margin-bottom: 22px;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.5);
+  }
+
+  .result-score {
+    font-family: Georgia, serif;
+    font-size: 48px;
+    font-weight: 700;
+    color: var(--gold);
+    margin: 8px 0;
+    text-shadow: 0 0 20px var(--gold-glow);
+  }
+
+  .result-time {
+    display: inline-block;
+    background: rgba(255, 255, 255, 0.05);
+    border: 1px solid var(--border-color);
+    padding: 6px 16px;
+    border-radius: 50px;
+    font-size: 13.5px;
+    color: var(--text-muted);
+    margin-bottom: 14px;
+  }
+
+  .result-msg {
+    font-size: 14px;
+    color: var(--text-main);
+    line-height: 1.5;
+    max-width: 440px;
+    margin: 0 auto;
+  }
+
+  .review-title {
+    font-size: 14px;
+    color: var(--gold);
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    margin: 22px 0 12px 0;
+    padding-bottom: 6px;
+    border-bottom: 1px solid var(--border-color);
+  }
+
+  .review-item {
+    background-color: var(--card-hover);
+    border: 1px solid var(--border-color);
+    border-radius: 12px;
+    padding: 14px;
+    margin-bottom: 12px;
+    font-size: 13.5px;
+  }
+
+  .review-item-header {
+    display: flex;
+    justify-content: space-between;
+    font-weight: 700;
+    font-size: 12px;
+    margin-bottom: 6px;
+  }
+  .tag-correct { color: #52be80; }
+  .tag-wrong { color: #ec7063; }
+
+  .review-question {
+    font-weight: 600;
+    color: #fff;
+    margin-bottom: 6px;
+  }
+
+  .review-explanation {
+    color: var(--text-muted);
+    font-size: 13px;
+    line-height: 1.5;
   }
 </style>
 </head>
 <body>
 
-<div class="caixa">
-  <h1>QUIZ – REVOLUÇÃO E QUILOMBOS</h1>
-  <div class="sub">Consciência Negra – História, resistência e transformação social</div>
-  
-  <div id="area-quiz">
-    <div class="status" id="status">0/4 respondidas</div>
-    <div class="pergunta" id="texto-pergunta"></div>
-    <div id="lista-opcoes"></div>
-    <div class="aviso" id="aviso"></div>
-    <button class="btn-prox" id="btn-prox" onclick="proxima()">Próxima Pergunta</button>
+<div class="quiz-wrapper">
+  <div class="ornament-bar"></div>
+
+  <div class="content-area">
+    <header class="quiz-header">
+      <span class="badge-theme">Consciência Negra</span>
+      <h1>QUIZ – REVOLUÇÃO E QUILOMBOS</h1>
+      <p class="subtitle">História, resistência e transformação social</p>
+    </header>
+
+    <!-- TELA 1: INTRODUÇÃO -->
+    <div id="screen-intro" class="intro-screen">
+      <div class="intro-card">
+        <strong>Desafio Histórico com Análise Detalhada:</strong><br><br>
+        Este quiz avalia seu conhecimento sobre a importância política, social e econômica dos quilombos no Brasil. <br><br>
+        Ao concluir, você descobrirá <strong>exatamente em quanto tempo</strong> finalizou o desafio e receberá uma explicação aprofundada para cada resposta — compreendendo por que a alternativa correta está certa e por que os equívocos das outras opções estão errados.
+      </div>
+      <button class="btn-primary" onclick="iniciarQuiz()">Iniciar Desafio</button>
+    </div>
+
+    <!-- TELA 2: PERGUNTAS -->
+    <div id="screen-question" class="question-screen">
+      <div class="progress-box">
+        <div class="progress-info">
+          <span>Progresso do Teste</span>
+          <span class="progress-count" id="progress-text">Questão 1 de 4</span>
+        </div>
+        <div class="progress-track">
+          <div class="progress-segment active" id="seg-0"></div>
+          <div class="progress-segment" id="seg-1"></div>
+          <div class="progress-segment" id="seg-2"></div>
+          <div class="progress-segment" id="seg-3"></div>
+        </div>
+      </div>
+
+      <h2 class="question-title" id="q-title"></h2>
+      <div class="options-stack" id="q-options"></div>
+
+      <div class="feedback-box" id="feedback-box">
+        <div class="feedback-title" id="fb-title"></div>
+        <div class="feedback-text" id="fb-text"></div>
+        <div class="analysis-section" id="fb-analysis"></div>
+      </div>
+
+      <button class="btn-primary btn-next" id="btn-next" onclick="avancarQuestao()">Próxima Questão</button>
+    </div>
+
+    <!-- TELA 3: RESULTADO E GABARITO COMPREENSIVO -->
+    <div id="screen-result" class="result-screen">
+      <div class="result-card">
+        <span class="badge-theme" style="margin-bottom: 4px;">Desafio Concluído</span>
+        <div class="result-score" id="res-score">0/4</div>
+        <div class="result-time" id="res-time">Tempo gasto: 0s</div>
+        <p class="result-msg" id="res-msg"></p>
+      </div>
+
+      <h3 class="review-title">Gabarito Comentado e Análise de Erros</h3>
+      <div id="review-list"></div>
+
+      <button class="btn-primary" style="margin-top: 18px;" onclick="reiniciarQuiz()">Refazer o Quiz</button>
+    </div>
+
   </div>
+  <div class="ornament-bar"></div>
 </div>
 
 <script>
-var perguntas = [
-  {
-    p: "1. Por que os quilombos representavam uma ameaça à sociedade escravocrata?",
-    opcoes: [
-      "A) Porque defendiam a manutenção da escravidão.",
-      "B) Porque demonstravam que era possível viver em liberdade e prejudicavam os interesses dos proprietários.",
-      "C) Porque eram comunidades controladas pelos senhores de engenho."
-    ],
-    correta: 1,
-    explicacao: "Os quilombos provavam que a liberdade era possível e incentivavam fugas, desafiando o sistema escravista."
-  },
-  {
-    p: "2. Os quilombos eram apenas locais de refúgio?",
-    opcoes: [
-      "A) Sim, serviam somente para esconder pessoas escravizadas fugitivas.",
-      "B) Não, também eram espaços de organização social, econômica, cultural e política.",
-      "C) Sim, não possuíam organização própria."
-    ],
-    correta: 1,
-    explicacao: "Além de acolher fugitivos, os quilombos tinham agricultura, comércio, cultura e organização política própria."
-  },
-  {
-    p: "3. Qual é a importância das comunidades quilombolas atualmente?",
-    opcoes: [
-      "A) Preservar a história, a cultura e a ancestralidade africana, além de lutar por direitos.",
-      "B) Representar apenas acontecimentos do passado.",
-      "C) Impedir a diversidade cultural brasileira."
-    ],
-    correta: 0,
-    explicacao: "As comunidades quilombolas mantêm viva a memória, a cultura ancestral e lutam por direitos e territórios."
-  },
-  {
-    p: "4. Quais desafios as comunidades quilombolas ainda enfrentam?",
-    opcoes: [
-      "A) Falta de interesse pela preservação cultural.",
-      "B) Excesso de reconhecimento e de acesso aos serviços públicos.",
-      "C) Conflitos por terra, racismo, discriminação e acesso insuficiente a serviços públicos."
-    ],
-    correta: 2,
-    explicacao: "Mesmo com direitos garantidos por lei, ainda enfrentam disputas por terras, racismo e falta de serviços básicos."
+  // AS 4 PERGUNTAS EXATAS DO INÍCIO DA CONVERSA COM ANÁLISES EXAUSTIVAS DE CADA ALTERNATIVA
+  var bancoQuestoes = [
+    {
+      num: 1,
+      enunciado: "1. Por que os quilombos representavam uma ameaça à sociedade escravocrata?",
+      alternativas: [
+        "A) Porque defendiam a manutenção da escravidão.",
+        "B) Porque demonstravam que era possível viver em liberdade e prejudicavam os interesses dos proprietários.",
+        "C) Porque eram comunidades controladas pelos senhores de engenho."
+      ],
+      correta: 1, // Letra B
+      analises: [
+        "Incorreta. Os quilombos formavam-se justamente pela recusa absoluta à escravidão, sendo polos de soberania e liberdade, jamais defensores de cativeiros.",
+        "Correta! Ao demonstrarem na prática que era viável construir uma sociedade livre, autossustentável e soberana, os quilombos desafiavam diretamente a base econômica latifundiária e estimulavam novas fugas em massa.",
+        "Incorreta. Os quilombos eram estritamente independentes e autogeridos pelas comunidades que neles habitavam, combatendo ferozmente o controle dos senhores de engenho."
+      ],
+      explicacaoGeral: "A existência dos quilombos minava a própria lógica de submissão do sistema colonial, provando que a liberdade coletiva era realizável."
+    },
+    {
+      num: 2,
+      enunciado: "2. Os quilombos eram apenas locais de refúgio?",
+      alternativas: [
+        "A) Sim, serviam somente para esconder pessoas escravizadas fugitivas.",
+        "B) Não, também eram espaços de organização social, econômica, cultural e política.",
+        "C) Sim, não possuíam organização própria."
+      ],
+      correta: 1, // Letra B
+      analises: [
+        "Incorreta. Reduzir os quilombos a meros esconderijos ignora a complexidade institucional e comunitária que essas sociedades desenvolveram.",
+        "Correta! Além de acolherem quem fugia da opressão, os quilombos estruturavam lavouras produtivas, redes de comércio com vilarejos vizinhos, ritos ancestrais, artes da metalurgia e governanças políticas sofisticadas.",
+        "Incorreta. Eles possuíam lideranças estruturadas (como conselhos de anciãos e reis/rainhas), divisões de trabalho e leis internas bem definidas."
+      ],
+      explicacaoGeral: "Os quilombos funcionavam como verdadeiras nações autônomas, integrando sobrevivência, economia, cultura e política."
+    },
+    {
+      num: 3,
+      enunciado: "3. Qual é a importância das comunidades quilombolas atualmente?",
+      alternativas: [
+        "A) Preservar a história, a cultura e a ancestralidade africana, além de lutar por direitos.",
+        "B) Representar apenas acontecimentos do passado.",
+        "C) Impedir a diversidade cultural brasileira."
+      ],
+      correta: 0, // Letra A
+      analises: [
+        "Correta! As comunidades remanescentes de quilombos são pilares vivos da preservação da memória histórica, dos saberes tradicionais, da biodiversidade e da luta contínua por equidade e cidadania.",
+        "Incorreta. Os quilombos não pertencem apenas aos compêndios de história; são realidades vivas e pulsantes no Brasil contemporâneo.",
+        "Incorreta. Pelo contrário, as comunidades quilombolas enriquecem e expandem a diversidade cultural do país com suas tradições seculares."
+      ],
+      explicacaoGeral: "Hoje, as comunidades quilombolas mantêm viva a ancestralidade e lideram pautas cruciais de direitos sociais, ambientais e territoriais."
+    },
+    {
+      num: 4,
+      enunciado: "4. Quais desafios as comunidades quilombolas ainda enfrentam?",
+      alternativas: [
+        "A) Falta de interesse pela preservação cultural.",
+        "B) Excesso de reconhecimento e de acesso aos serviços públicos.",
+        "C) Conflitos por terra, racismo, discriminação e acesso insuficiente a serviços públicos."
+      ],
+      correta: 2, // Letra C
+      analises: [
+        "Incorreta. O zelo pela cultura ancestral e pela identidade coletiva é um dos maiores motores de união e resistência dessas comunidades.",
+        "Incorreta. O que ocorre historicamente é o inverso: há enorme lentidão na titulação de terras e carência crônica de investimentos estatais.",
+        "Correta! A lentidão na demarcação e titulação definitiva de seus territórios gera graves conflitos agrários, somando-se aos impactos do racismo estrutural e às barreiras no acesso à saúde, educação e infraestrutura básica."
+      ],
+      explicacaoGeral: "A luta pela regularização fundiária e pelo enfrentamento às desigualdades sistêmicas continua sendo o principal desafio contemporâneo."
+    }
+  ];
+
+  var indiceAtual = 0;
+  var pontuacao = 0;
+  var tempoInicio = 0;
+  var temporizadorId = null;
+  var segundosTotais = 0;
+  var historicoRespostas = [];
+
+  function iniciarQuiz() {
+    document.getElementById("screen-intro").style.display = "none";
+    document.getElementById("screen-question").style.display = "block";
+    
+    indiceAtual = 0;
+    pontuacao = 0;
+    historicoRespostas = [];
+    segundosTotais = 0;
+    tempoInicio = Date.now();
+
+    carregarQuestao();
   }
-];
 
-var atual = 0;
-var acertos = 0;
-var respondidas = 0;
+  function carregarQuestao() {
+    var q = bancoQuestoes[indiceAtual];
+    document.getElementById("progress-text").innerText = "Questão " + (indiceAtual + 1) + " de 4";
+    document.getElementById("q-title").innerText = q.enunciado;
 
-function mostrarPergunta() {
-  document.getElementById("aviso").style.display = "none";
-  document.getElementById("btn-prox").style.display = "none";
-  
-  var item = perguntas[atual];
-  document.getElementById("texto-pergunta").innerText = item.p;
-  
-  var container = document.getElementById("lista-opcoes");
-  container.innerHTML = "";
-  
-  for (var i = 0; i < item.opcoes.length; i++) {
-    var btn = document.createElement("button");
-    btn.className = "opcao";
-    btn.innerText = item.opcoes[i];
-    btn.setAttribute("onclick", "responder(" + i + ", this)");
-    container.appendChild(btn);
+    // Atualizar barra de progresso visual
+    for (var i = 0; i < 4; i++) {
+      var seg = document.getElementById("seg-" + i);
+      seg.className = "progress-segment" + (i === indiceAtual ? " active" : i < indiceAtual ? " correct" : "");
+    }
+
+    var boxFb = document.getElementById("feedback-box");
+    boxFb.style.display = "none";
+    boxFb.className = "feedback-box";
+    document.getElementById("btn-next").style.display = "none";
+
+    var containerAlt = document.getElementById("q-options");
+    containerAlt.innerHTML = "";
+
+    for (var i = 0; i < q.alternativas.length; i++) {
+      var textoAlt = q.alternativas[i];
+      var letra = String.fromCharCode(65 + i); // A, B, C
+      
+      var btn = document.createElement("button");
+      btn.className = "option-btn";
+      btn.innerHTML = '<span class="option-letter">' + letra + '</span><span>' + textoAlt.substring(3) + '</span>';
+      btn.setAttribute("onclick", "responder(" + i + ", this)");
+      containerAlt.appendChild(btn);
+    }
   }
-}
 
-function responder(indice, botaoClicado) {
-  var item = perguntas[atual];
-  var botoes = document.getElementsByClassName("opcao");
-  
-  for (var i = 0; i < botoes.length; i++) {
-    botoes[i].disabled = true;
+  function responder(indiceEscolhido, botaoClicado) {
+    var q = bancoQuestoes[indiceAtual];
+    var botoes = document.getElementsByClassName("option-btn");
+
+    // Travar todos os botões após a escolha
+    for (var b of botoes) {
+      b.disabled = true;
+    }
+
+    var acertou = (indiceEscolhido === q.correta);
+    if (acertou) pontuacao++;
+
+    // Estilizar botões conforme acerto/erro
+    for (var i = 0; i < botoes.length; i++) {
+      if (i === q.correta) {
+        botoes[i].classList.add("correct-state");
+      } else if (i === indiceEscolhido && !acertou) {
+        botoes[i].classList.add("wrong-state");
+      }
+    }
+
+    // Atualizar segmento da barra de progresso atual
+    var segAtual = document.getElementById("seg-" + indiceAtual);
+    segAtual.className = "progress-segment " + (acertou ? "correct" : "wrong");
+
+    // Montar feedback detalhado com a análise de todas as alternativas
+    var boxFb = document.getElementById("feedback-box");
+    var tituloFb = document.getElementById("fb-title");
+    var textoFb = document.getElementById("fb-text");
+    var analiseFb = document.getElementById("fb-analysis");
+
+    boxFb.className = "feedback-box " + (acertou ? "correct" : "wrong");
+    tituloFb.innerHTML = acertou ? "Resposta Correta!" : "Resposta Incorreta.";
+    textoFb.innerText = q.explicacaoGeral;
+
+    // Detalhar a análise do erro ou acerto escolhido pelo usuário
+    analiseFb.innerHTML = "<strong>Análise detalhada da sua escolha (" + String.fromCharCode(65 + indiceEscolhido) + "):</strong> " + q.analises[indiceEscolhido];
+
+    boxFb.style.display = "block";
+
+    // Registrar histórico para a tela final
+    historicoRespostas.push({
+      enunciado: q.enunciado,
+      acertou: acertou,
+      escolhaLetra: String.fromCharCode(65 + indiceEscolhido),
+      corretaLetra: String.fromCharCode(65 + q.correta),
+      analiseEscolhida: q.analises[indiceEscolhido],
+      analiseCorreta: q.analises[q.correta]
+    });
+
+    // Exibir botão de avançar
+    var btnProx = document.getElementById("btn-next");
+    btnProx.innerText = (indiceAtual < bancoQuestoes.length - 1) ? "Próxima Questão" : "Ver Relatório e Tempo Final";
+    btnProx.style.display = "block";
   }
-  
-  respondidas++;
-  document.getElementById("status").innerText = respondidas + "/4 respondidas";
-  
-  var aviso = document.getElementById("aviso");
-  if (indice === item.correta) {
-    acertos++;
-    botaoClicado.classList.add("certa");
-    aviso.innerHTML = "<strong>Correto!</strong> " + item.explicacao;
-  } else {
-    botaoClicado.classList.add("errada");
-    botoes[item.correta].classList.add("certa");
-    aviso.innerHTML = "<strong>Incorreto.</strong> " + item.explicacao;
+
+  function avancarQuestao() {
+    indiceAtual++;
+    if (indiceAtual < bancoQuestoes.length) {
+      carregarQuestao();
+    } else {
+      exibirResultadoFinal();
+    }
   }
-  
-  aviso.style.display = "block";
-  var btnProx = document.getElementById("btn-prox");
-  btnProx.innerText = (atual < 3) ? "Próxima Pergunta" : "Ver Resultado Final";
-  btnProx.style.display = "block";
-}
 
-function proxima() {
-  atual++;
-  if (atual < perguntas.length) {
-    mostrarPergunta();
-  } else {
-    document.getElementById("area-quiz").innerHTML = 
-      "<h2 style='text-align:center; color:#d99b26;'>Quiz Finalizado!</h2>" +
-      "<p style='text-align:center; font-size:18px;'>Você acertou <strong>" + acertos + " de 4</strong> perguntas.</p>" +
-      "<button class='btn-prox' style='display:block;' onclick='location.reload()'>Refazer Quiz</button>";
+  function exibirResultadoFinal() {
+    segundosTotais = Math.max(1, Math.round((Date.now() - tempoInicio) / 1000));
+    var minutos = Math.floor(segundosTotais / 60);
+    var segundos = segundosTotais % 60;
+    var tempoTexto = minutos > 0 ? minutos + " min e " + segundos + " seg" : segundos + " segundos";
+
+    document.getElementById("screen-question").style.display = "none";
+    document.getElementById("screen-result").style.display = "block";
+
+    document.getElementById("res-score").innerText = pontuacao + "/4";
+    document.getElementById("res-time").innerText = "Tempo total de prova: " + tempoTexto;
+
+    var msgRes = document.getElementById("res-msg");
+    if (pontuacao === 4) {
+      msgRes.innerText = "Desempenho impecável! Você gabaritou o teste com precisão histórica e profunda consciência social.";
+    } else if (pontuacao >= 2) {
+      msgRes.innerText = "Bom trabalho! Você compreendeu os principais conceitos. Leia o gabarito comentado abaixo para fixar os detalhes.";
+    } else {
+      msgRes.innerText = "Continue explorando essa rica história! Analise o gabarito detalhado abaixo para expandir seu repertório.";
+    }
+
+    // Preencher lista de revisão e explicações
+    var containerReview = document.getElementById("review-list");
+    containerReview.innerHTML = "";
+
+    for (var i = 0; i < historicoRespostas.length; i++) {
+      var item = historicoRespostas[i];
+      var div = document.createElement("div");
+      div.className = "review-item";
+
+      var statusHtml = item.acertou 
+        ? '<span class="tag-correct">ACERTOU (Opção ' + item.escolhaLetra + ')</span>' 
+        : '<span class="tag-wrong">ERROU (Escolheu ' + item.escolhaLetra + ' | Correta: ' + item.corretaLetra + ')</span>';
+
+      div.innerHTML = 
+        '<div class="review-item-header"><span>QUESTÃO ' + (i + 1) + '</span>' + statusHtml + '</div>' +
+        '<div class="review-question">' + item.enunciado + '</div>' +
+        '<div class="review-explanation"><strong>Por que sua resposta foi ' + (item.acertou ? 'certa' : 'errada') + ':</strong> ' + item.analiseEscolhida + '</div>';
+
+      containerReview.appendChild(div);
+    }
   }
-}
 
-mostrarPergunta();
-</script>
-
-</body>
-</html>
-ctIndex: 1,
-            explanation: "Além de acolher quem fugia da escravidão, os quilombos desenvolveram agricultura, comércio, cultura própria e sistemas complexos de governança e defesa."
-        },
-        {
-            question: "Qual é a importância das comunidades quilombolas atualmente?",
-            options: [
-                { letter: "A", text: "Preservar a história, a cultura e a ancestralidade africana, além de lutar por direitos." },
-                { letter: "B", text: "Representar apenas acontecimentos do passado." },
-                { letter: "C", text: "Impedir a diversidade cultural brasileira." }
-            ],
-            correctIndex: 0,
-            explanation: "As comunidades remanescentes de quilombos são guardiãs vivas da memória, dos saberes tradicionais e da luta contínua por justiça social e territorial no Brasil."
-        },
-        {
-            question: "Quais desafios as comunidades quilombolas ainda enfrentam?",
-            options: [
-                { letter: "A", text: "Falta de interesse pela preservação cultural." },
-                { letter: "B", text: "Excesso de reconhecimento e de acesso aos serviços públicos." },
-                { letter: "C", text: "Conflitos por terra, racismo, discriminação e acesso insuficiente a serviços públicos." }
-            ],
-            correctIndex: 2,
-            explanation: "Apesar dos direitos garantidos na Constituição de 1988, muitas comunidades ainda lutam pela titulação de suas terras e contra a desigualdade no acesso à saúde, educação e infraestrutura."
-        }
-    ];
-
-    let currentQuestion = 0;
-    let score = 0;
-    let answeredCount = 0;
-
-    const questionNumberEl = document.getElementById("question-number");
-    const questionTextEl = document.getElementById("question-text");
-    const optionsListEl = document.getElementById("options-list");
-    const feedbackBoxEl = document.getElementById("feedback-box");
-    const nextBtnEl = document.getElementById("next-btn");
-    const answeredCounterEl = document.getElementById("answered-counter");
-    const progressFillEl = document.getElementById("progress-fill");
-    const quizScreenEl = document.getElementById("quiz-screen");
-    const resultScreenEl = document.getElementById("result-screen");
-
-    function loadQuestion() {
-        const q = quizData[currentQuestion];
-        questionNumberEl.textContent = `– QUESTÃO ${currentQuestion + 1}`;
-        questionTextEl.textContent = `${currentQuestion + 1}. ${q.question}`;
-        
-        optionsListEl.innerHTML = "";
-        feedbackBoxEl.className = "feedback-box";
-        feedbackBoxEl.textContent = "";
-        nextBtnEl.style.display = "none";
-
-        q.options.forEach((opt, index) => {
-            const btn = document.createElement("button");
-            btn.className = "option-btn";
-            btn.innerHTML = `
-                <span class="option-letter">${opt.letter}</span>
-                <span>${opt.text}</span>
-            `;
-            btn.onclick = () => selectOption(index, btn);
-            optionsListEl.appendChild(btn);
-        });
-    }
-
-    function selectOption(selectedIndex, selectedBtn) {
-        const q = quizData[currentQuestion];
-        const allButtons = optionsListEl.querySelectorAll(".option-btn");
-        
-        // Desabilita todos os botões após a resposta
-        allButtons.forEach(btn => btn.disabled = true);
-
-        answeredCount++;
-        answeredCounterEl.textContent = `${answeredCount}/4 respondidas`;
-        progressFillEl.style.width = `${(answeredCount / quizData.length) * 100}%`;
-
-        if (selectedIndex === q.correctIndex) {
-            score++;
-            selectedBtn.classList.add("correct");
-            feedbackBoxEl.className = "feedback-box correct";
-            feedbackBoxEl.innerHTML = `<strong>Correto!</strong> ${q.explanation}`;
-        } else {
-            selectedBtn.classList.add("wrong");
-            allButtons[q.correctIndex].classList.add("correct");
-            feedbackBoxEl.className = "feedback-box wrong";
-            feedbackBoxEl.innerHTML = `<strong>Resposta incorreta.</strong> ${q.explanation}`;
-        }
-
-        nextBtnEl.textContent = currentQuestion < quizData.length - 1 ? "Próxima Questão →" : "Ver Resultado";
-        nextBtnEl.style.display = "inline-block";
-    }
-
-    function nextQuestion() {
-        currentQuestion++;
-        if (currentQuestion < quizData.length) {
-            loadQuestion();
-        } else {
-            showResults();
-        }
-    }
-
-    function showResults() {
-        quizScreenEl.style.display = "none";
-        resultScreenEl.style.display = "block";
-        document.getElementById("final-score").textContent = `${score}/${quizData.length}`;
-
-        const titleEl = document.getElementById("result-title");
-        const msgEl = document.getElementById("result-message");
-
-        if (score === 4) {
-            titleEl.textContent = "Excelente! Domínio Total";
-            msgEl.textContent = "Você acertou todas as questões! Seu conhecimento sobre a história, resistência e importância atual das comunidades quilombolas mostra grande consciência histórica e social.";
-        } else if (score >= 2) {
-            titleEl.textContent = "Bom desempenho!";
-            msgEl.textContent = "Você acertou a maioria das perguntas. Continue aprofundando seus estudos sobre a história da resistência negra e o papel fundamental dos quilombos no Brasil.";
-        } else {
-            titleEl.textContent = "Continue explorando essa história!";
-            msgEl.textContent = "Os quilombos são símbolos fundamentais de liberdade e organização social no Brasil. Que tal refazer o quiz para fixar os conceitos aprendidos?";
-        }
-    }
-
-    function restartQuiz() {
-        currentQuestion = 0;
-        score = 0;
-        answeredCount = 0;
-        answeredCounterEl.textContent = "0/4 respondidas";
-        progressFillEl.style.width = "0%";
-        resultScreenEl.style.display = "none";
-        quizScreenEl.style.display = "block";
-        loadQuestion();
-    }
-
-    // Inicia o quiz
-    loadQuestion();
-</script>
-
-</body>
-</html>
-lanation: "Os quilombos eram comunidades autônomas de resistência formadas por africanos escravizados fugidos, indígenas e marginalizados."
-        },
-        {
-            question: "6. Como era chamada a colônia que hoje conhecemos como Haiti?",
-            options: [
-                "A) Nova França.",
-                "B) São Domingos.",
-                "C) Porto Rico.",
-                "D) Nova Espanha."
-            ],
-            correct: 1,
-            explanation: "Antes da independência, o território chamava-se Saint-Domingue (São Domingos). Após 1804, adotou o nome indígena 'Haiti' (terra montanhosa)."
-        },
-        {
-            question: "7. Quem foi o líder associado ao início da revolta dos escravizados em 1791?",
-            options: [
-                "A) Napoleão Bonaparte.",
-                "B) Jean-Jacques Dessalines.",
-                "C) Dutty Boukman.",
-                "D) Toussaint Louverture."
-            ],
-            correct: 2,
-            explanation: "Dutty Boukman conduziu a cerimônia de Bois-Caïman em agosto de 1791, estopim para o grande levante dos escravizados."
-        },
-        {
-            question: "8. Por que Napoleão Bonaparte enviou tropas ao Haiti em 1802?",
-            options: [
-                "A) Para apoiar a independência.",
-                "B) Para recuperar o controle da colônia e restabelecer a escravidão.",
-                "C) Para acabar com o domínio francês.",
-                "D) Para ajudar os quilombolas."
-            ],
-            correct: 1,
-            explanation: "Napoleão desejava restaurar a lucrativa economia açucareira da colônia e reverter a abolição da escravidão."
-        },
-        {
-            question: "9. Qual foi a importância da Batalha de Vertières, em 1803?",
-            options: [
-                "A) Marcou a vitória dos revolucionários sobre os franceses.",
-                "B) Iniciou a colonização do Haiti.",
-                "C) Deu início à Revolução Francesa.",
-                "D) Fortaleceu o domínio de Napoleão."
-            ],
-            correct: 0,
-            explanation: "A Batalha de Vertières (novembro de 1803) foi a vitória militar decisiva do exército haitiano liderado por Dessalines contra as tropas de Napoleão."
-        },
-        {
-            question: "10. Qual quilombo brasileiro se tornou um dos maiores símbolos de resistência à escravidão?",
-            options: [
-                "A) Quilombo de Canudos.",
-                "B) Quilombo dos Palmares.",
-                "C) Quilombo de São Domingos.",
-                "D) Quilombo da França."
-            ],
-            correct: 1,
-            explanation: "Localizado na Serra da Barriga (atual Alagoas), o Quilombo dos Palmares resistiu por quase um século e teve Zumbi como seu líder mais célebre."
-        }
-    ];
-
-    let currentQuestion = 0;
-    let score = 0;
-
-    const questionText = document.getElementById("question-text");
-    const optionsList = document.getElementById("options-list");
-    const feedbackBox = document.getElementById("feedback-box");
-    const nextBtn = document.getElementById("next-btn");
-    const questionCounter = document.getElementById("question-counter");
-    const scoreTracker = document.getElementById("score-tracker");
-    const progressBar = document.getElementById("progress-bar");
-
-    function loadQuestion() {
-        const q = quizData[currentQuestion];
-        questionText.textContent = q.question;
-        questionCounter.textContent = `Questão ${currentQuestion + 1} de ${quizData.length}`;
-        progressBar.style.width = `${((currentQuestion + 1) / quizData.length) * 100}%`;
-
-        optionsList.innerHTML = "";
-        feedbackBox.style.display = "none";
-        nextBtn.style.display = "none";
-
-        q.options.forEach((option, index) => {
-            const button = document.createElement("button");
-            button.className = "option-btn";
-            button.textContent = option;
-            button.onclick = () => selectAnswer(index, button);
-            optionsList.appendChild(button);
-        });
-    }
-
-    function selectAnswer(selectedIndex, selectedBtn) {
-        const q = quizData[currentQuestion];
-        const allButtons = optionsList.querySelectorAll(".option-btn");
-
-        allButtons.forEach(btn => btn.disabled = true);
-
-        if (selectedIndex === q.correct) {
-            selectedBtn.classList.add("correct");
-            score++;
-            scoreTracker.textContent = `Pontos: ${score}`;
-            feedbackBox.innerHTML = `<strong>Correto!</strong> ${q.explanation}`;
-        } else {
-            selectedBtn.classList.add("wrong");
-            allButtons[q.correct].classList.add("correct");
-            feedbackBox.innerHTML = `<strong>Incorreto.</strong> ${q.explanation}`;
-        }
-
-        feedbackBox.style.display = "block";
-        nextBtn.style.display = "inline-block";
-    }
-
-    function nextQuestion() {
-        currentQuestion++;
-        if (currentQuestion < quizData.length) {
-            loadQuestion();
-        } else {
-            showResults();
-        }
-    }
-
-    function showResults() {
-        document.getElementById("quiz-screen").style.display = "none";
-        const resultScreen = document.getElementById("result-screen");
-        resultScreen.style.display = "block";
-
-        document.getElementById("final-score").textContent = `${score}/${quizData.length}`;
-
-        const msg = document.getElementById("result-message");
-        if (score === 10) {
-            msg.textContent = "Excelente! Você domina completamente a história da Revolução Haitiana e dos Quilombos.";
-        } else if (score >= 7) {
-            msg.textContent = "Muito bem! Você tem um ótimo conhecimento sobre os movimentos de resistência nas Américas.";
-        } else {
-            msg.textContent = "Bom esforço! Que tal revisar os comentários e tentar novamente para alcançar a pontuação máxima?";
-        }
-    }
-
-    function restartQuiz() {
-        currentQuestion = 0;
-        score = 0;
-        scoreTracker.textContent = "Pontos: 0";
-        document.getElementById("result-screen").style.display = "none";
-        document.getElementById("quiz-screen").style.display = "block";
-        loadQuestion();
-    }
-
-    loadQuestion();
+  function reiniciarQuiz() {
+    document.getElementById("screen-result").style.display = "none";
+    document.getElementById("screen-intro").style.display = "block";
+  }
 </script>
 
 </body>
